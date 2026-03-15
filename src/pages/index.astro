@@ -1,19 +1,94 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Markdown from '../components/Markdown.astro';
-
-const explainer = `
-An Astro website can go way beyond static pages - on the right platform.
-
-Netlify supports not only [Streaming SSR](https://docs.astro.build/en/guides/server-side-rendering/#html-streaming) and fast [Edge Middleware](https://docs.astro.build/en/guides/middleware/), but also [on-demand revalidation](https://www.netlify.com/blog/cache-tags-and-purge-api-on-netlify/) and [stale-while-revalidate](https://www.netlify.com/blog/swr-and-fine-grained-cache-control/). 
-Any page or data can be rebuilt only when needed, without site visitors ever getting a performance hit.
-`;
 ---
 
-<Layout title="Welcome to Astro.">
-    <h1 class="mb-10">Netlify Platform Starter for Astro</h1>
-    <Markdown content={explainer} class="mb-10 text-lg" />
-    <p>
-        <a href="https://docs.netlify.com/frameworks/astro/" class="btn btn-lg sm:min-w-64">Read the Docs</a>
-    </p>
+<Layout title="Wanadi Tactical | Soberanía Digital Incorruptible">
+    <!-- HERO SECTION -->
+    <section class="py-20 animate-fade-in">
+        <h3 class="mb-4 opacity-70">Plateau Isolation</h3>
+        <h1 class="max-w-4xl mb-8 leading-none">Garantizamos la soberanía digital crítica.</h1>
+        <p class="max-w-2xl mb-12 text-xl leading-relaxed text-slate-400">
+            Tecnología táctica, offline e incorruptible diseñada para devolver el control y la privacidad a las instituciones que sostienen el mundo físico.
+        </p>
+        <div class="flex flex-wrap gap-6">
+            <a href="#manifiesto" class="btn btn-lg shadow-emerald- glow/20">Leer Manifiesto</a>
+            <a href="https://github.com/wanadi-tactical" class="btn btn-lg btn-outline">Explorar GitHub</a>
+        </div>
+    </section>
+
+    <!-- MANIFIESTO SECTION -->
+    <section id="manifiesto" class="py-24 border-t border-emerald-glow/10">
+        <div class="grid gap-16 md:grid-cols-2">
+            <div>
+                <h2 class="mb-8">Nuestra Misión</h2>
+                <div class="tactical-border">
+                    <p class="text-2xl font-light italic text-slate-300">
+                        "Existimos para eliminar la dependencia de una red vulnerable y centralizada. Si no es offline, no es soberano."
+                    </p>
+                </div>
+            </div>
+            <div class="glass-card">
+                <h3 class="mb-6">Valores Fundamentales</h3>
+                <ul class="space-y-6">
+                    <li>
+                        <strong class="block text-emerald-glow">Soberanía Absoluta</strong>
+                        <span class="text-sm opacity-70">Los datos pertenecen al usuario, no al proveedor.</span>
+                    </li>
+                    <li>
+                        <strong class="block text-emerald-glow">Resiliencia Táctica</strong>
+                        <span class="text-sm opacity-70">Brillamos cuando la red nacional cae.</span>
+                    </li>
+                    <li>
+                        <strong class="block text-emerald-glow">Integridad Indomable</strong>
+                        <span class="text-sm opacity-70">Vemos en la oscuridad y actuamos con sabiduría.</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- EL MANIFIESTO DEL BÚHO -->
+    <section class="py-24 bg-black/20 rounded-3xl px-8 md:px-16 border border-tactical-gold/10">
+        <h2 class="text-center mb-16 text-tactical-gold">El Manifiesto del Búho</h2>
+        <div class="grid gap-8 md:grid-cols-3">
+            <div class="text-center p-6">
+                <div class="text-4xl mb-4 text-emerald-glow">🦉</div>
+                <h4 class="font-bold mb-2">Lo Físico es el Ancla</h4>
+                <p class="text-sm opacity-60">En bits volátiles, el hardware sellado es la única verdad.</p>
+            </div>
+            <div class="text-center p-6">
+                <div class="text-4xl mb-4 text-emerald-glow">🛡️</div>
+                <h4 class="font-bold mb-2">Privacidad por Defecto</h4>
+                <p class="text-sm opacity-60">No protegemos datos para otros; los ocultamos de todos.</p>
+            </div>
+            <div class="text-center p-6">
+                <div class="text-4xl mb-4 text-emerald-glow">🗡️</div>
+                <h4 class="font-bold mb-2">Soberanía o Muerte</h4>
+                <p class="text-sm opacity-60">Preferimos el aislamiento seguro antes que la conexión vulnerable.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TEPUY CORE PROMISE -->
+    <section class="py-32 text-center">
+        <h2 class="mb-6">Nuestra Promesa: Tepuy Core</h2>
+        <p class="max-w-3xl mx-auto text-xl opacity-80 mb-12">
+            Cada dispositivo entregado es una isla donde la amenaza no puede subir y la integridad no puede fugar. Es la paz mental de la verdadera seguridad.
+        </p>
+        <div class="inline-block p-1 bg-gradient-to-r from-emerald-glow to-tactical-gold rounded-sm">
+            <div class="bg-obsidian px-12 py-4">
+                <span class="font-bold tracking-[0.3em] uppercase">Vigilant & Firm</span>
+            </div>
+        </div>
+    </section>
 </Layout>
+
+<style>
+    .animate-fade-in {
+        animation: fadeIn 1.5s ease-out;
+    }
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>

@@ -2,77 +2,91 @@
 
 @theme {
     --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-    --color-primary: #f67280;
-    --color-primary-content: #101828;
-    --color-complementary: #355c7d;
+    
+    /* Wanadi Tactical: Cyber-Emerald Palette */
+    --color-obsidian: #05070a;
+    --color-emerald-deep: #064e3b;
+    --color-emerald-glow: #10b981;
+    --color-tactical-gold: #c6a35f;
+    --color-slate-900: #0f172a;
+
+    --color-primary: var(--color-emerald-glow);
+    --color-primary-content: var(--color-obsidian);
+    --color-complementary: var(--color-obsidian);
+    
     --background-image-noise: linear-gradient(
             to bottom,
-            color-mix(in oklab, var(--color-gray-950) 0%, transparent),
-            color-mix(in oklab, var(--color-gray-950) 100%, transparent)
+            color-mix(in oklab, #05070a 80%, transparent),
+            color-mix(in oklab, #05070a 100%, transparent)
         ),
         url('/images/noise.png');
 }
 
 @layer base {
+    body {
+        @apply bg-obsidian text-slate-200 selection:bg-emerald-glow selection:text-obsidian;
+    }
+
     h1 {
-        @apply text-4xl font-bold tracking-tight sm:text-5xl;
+        @apply text-5xl font-black tracking-tighter sm:text-7xl uppercase text-tactical-gold;
+        text-shadow: 0 0 20px rgba(198, 163, 95, 0.2);
     }
 
     h2 {
-        @apply text-2xl font-bold sm:text-3xl;
+        @apply text-3xl font-bold sm:text-4xl text-emerald-glow tracking-tight;
+    }
+
+    h3 {
+        @apply text-xl font-semibold text-tactical-gold/90 uppercase tracking-widest;
     }
 
     a:not(.btn) {
-        @apply underline transition hover:opacity-80;
+        @apply decoration-emerald-glow/30 underline underline-offset-4 transition-all hover:text-emerald-glow hover:decoration-emerald-glow;
     }
 
     pre {
-        @apply p-6 overflow-x-auto rounded-lg;
+        @apply p-8 overflow-x-auto rounded-xl border border-emerald-glow/10 bg-black/40 backdrop-blur-md;
     }
 
     :not(pre) > code {
-        @apply px-1 py-0.5 font-mono rounded bg-gray-900 text-primary;
-        font-size: 0.9em;
+        @apply px-2 py-1 font-mono rounded bg-emerald-glow/10 text-emerald-glow border border-emerald-glow/20;
+        font-size: 0.85em;
     }
 }
 
 @layer components {
-    .markdown {
-        > * {
-            @apply my-6;
-        }
+    .glass-card {
+        @apply bg-white/5 border border-white/10 backdrop-blur-xl rounded-2xl p-8 shadow-2xl;
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    }
 
-        :where(h1, h2) {
-            @apply mt-12 mb-6;
-        }
-
-        > :first-child {
-            @apply mt-0;
-        }
-
-        > :last-child {
-            @apply mb-0;
-        }
+    .tactical-border {
+        @apply relative border-l-4 border-tactical-gold pl-6 my-10;
     }
 
     .btn {
-        @apply inline-flex items-center justify-center gap-2 bg-primary text-primary-content cursor-pointer text-center font-semibold no-underline transition-colors;
-        padding: var(--btn-py, 0.875rem) var(--btn-px, 1.25rem);
-        font-size: var(--btn-font-size, 0.875rem);
-        border-radius: var(--btn-border-radius, 0.25rem);
+        @apply inline-flex items-center justify-center gap-2 bg-emerald-glow text-obsidian cursor-pointer text-center font-bold no-underline transition-all active:scale-95 uppercase tracking-widest;
+        padding: var(--btn-py, 1rem) var(--btn-px, 2rem);
+        font-size: var(--btn-font-size, 0.75rem);
+        border-radius: var(--btn-border-radius, 0px);
+        box-shadow: 4px 4px 0px var(--color-tactical-gold);
 
         &:hover {
-            @apply bg-primary/85;
-        }
-
-        &:disabled {
-            @apply text-gray-400 bg-gray-700;
+            @apply bg-emerald-glow/90;
+            box-shadow: 2px 2px 0px var(--color-tactical-gold);
+            transform: translate(2px, 2px);
         }
     }
 
+    .btn-outline {
+        @apply bg-transparent border-2 border-tactical-gold text-tactical-gold hover:bg-tactical-gold hover:text-obsidian;
+        box-shadow: none;
+        &:hover { box-shadow: none; transform: none; }
+    }
+
     .btn-lg {
-        --btn-font-size: 1.125rem;
-        --btn-px: 1.5rem;
-        --btn-py: 1.125rem;
+        --btn-font-size: 1rem;
+        --btn-px: 3rem;
+        --btn-py: 1.25rem;
     }
 }
